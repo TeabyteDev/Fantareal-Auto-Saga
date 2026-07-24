@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+    <title>Auto Saga</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">FANTAREAL EXTENSION</p>
+          <h1>Auto Saga</h1>
+          <p class="lead">即使你保持沉默，角色关系和现场事件也会继续向前。</p>
+        </div>
+        <span class="host-badge">HOST API 1.1</span>
+      </header>
+
+      <section class="status-card" aria-live="polite">
+        <span id="status-dot" class="status-dot"></span>
+        <div>
+          <strong id="status-title">正在连接宿主</strong>
+          <p id="status-detail">读取 Auto Saga 状态与当前角色。</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel session-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="kicker">CURRENT SESSION</p>
+              <h2 id="card-name">尚未开始</h2>
+            </div>
+            <span id="turn-count" class="turn-pill">0 回合</span>
+          </div>
+          <p class="muted">第一次推进时会读取宿主提供的当前角色与最近聊天；完整卡片不会写入插件状态。</p>
+          <div class="actions">
+            <button id="advance-button" class="primary" type="button">推进下一回合</button>
+            <button id="reset-button" class="secondary" type="button">重置会话</button>
+          </div>
+        </article>
+
+        <article class="panel settings-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="kicker">BEHAVIOR</p>
+              <h2>推进方式</h2>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <span>
+              <strong>旁观模式</strong>
+              <small>没有上回合选择时，以沉默旁观继续故事。</small>
+            </span>
+            <input id="observer-mode" type="checkbox" />
+          </label>
+          <label class="toggle-row">
+            <span>
+              <strong>选择后自动继续</strong>
+              <small>每次在聊天页选择后，自动生成下一回合。</small>
+            </span>
+            <input id="auto-interact" type="checkbox" />
+          </label>
+          <label class="field-row">
+            <span>最近聊天条数</span>
+            <input id="message-limit" type="number" min="6" max="40" step="1" />
+          </label>
+          <label class="field-row">
+            <span>叙事温度</span>
+            <input id="temperature" type="number" min="0" max="2" step="0.05" />
+          </label>
+          <button id="save-button" class="secondary full" type="button">保存设置</button>
+        </article>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="kicker">RECENT EVENTS</p>
+            <h2>最近事件</h2>
+          </div>
+        </div>
+        <ol id="event-list" class="event-list"></ol>
+        <p id="event-empty" class="empty">推进第一回合后，事件摘要会显示在这里。</p>
+      </section>
+
+      <footer>
+        模型请求由 Fantareal 宿主管理；插件无法读取 provider URL、API Key 或主程序私有路径。
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

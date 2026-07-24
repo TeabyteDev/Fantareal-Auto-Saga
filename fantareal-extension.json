@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "com.fantareal.auto-saga",
+  "name": "Auto Saga",
+  "description": "让角色和场景在玩家沉默时也能继续推进的叙事扩展。",
+  "version": "0.1.0",
+  "publisher": "cOkieeman",
+  "compatibility": {
+    "hostApi": ">=1.1.0 <2.0.0",
+    "python": ">=3.11",
+    "platforms": ["windows"]
+  },
+  "entrypoints": {
+    "page": {
+      "type": "web",
+      "path": "web/index.html",
+      "bridge": "fantareal.extension.v1"
+    },
+    "service": {
+      "type": "python",
+      "module": "fantareal_auto_saga.service",
+      "protocol": "jsonrpc-2.0-stdio",
+      "lockfile": "uv.lock"
+    }
+  },
+  "contributes": {
+    "pages": [
+      {
+        "id": "auto-saga",
+        "title": "Auto Saga",
+        "description": "配置并启动由宿主管理的自动叙事回合。",
+        "icon": "book"
+      }
+    ],
+    "commands": [
+      {
+        "id": "auto-saga.open",
+        "title": "打开 Auto Saga",
+        "handler": {
+          "type": "page.open",
+          "page": "auto-saga"
+        }
+      }
+    ]
+  },
+  "permissions": [
+    "chat.context.read",
+    "llm.generate",
+    "chat.actions.publish",
+    "storage.settings",
+    "storage.data"
+  ]
+}
